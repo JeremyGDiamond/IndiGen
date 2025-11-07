@@ -1,5 +1,6 @@
 import os
 import shutil
+import sys
 import pypandoc
 from datetime import datetime
 import email.utils  # for RFC 2822 date formatting
@@ -11,6 +12,22 @@ HEADER_FILE = "header.html"
 FOOTER_FILE = "footer.html"
 POSTS_FILE = os.path.join(OUTPUT_DIR, "posts.html")
 RSS_FILE = "rss.xml"
+
+# input args and valdation 
+# blog_url, blog_name, rss_des_file
+if len(sys.argv) != 4:
+    print ('''Error: wrong number of inputs\n   Usage:\n   python build.py blog_url blog_name rss_des_file\n   blog_url: url to deploy to
+   blog_name: Name of blog in text\n   rss_des_file: txt file with the description of the blog for the rss feed, use \"nill\" to skip''')
+if sys.argv[3] == "nill":
+    print("INFO: skipping rss_des_file")
+
+blog_url = sys.argv[1]
+blog_name = sys.argv[2]
+rss_des_file = sys.argv[3]
+
+print (f"blog_url = {blog_url}")
+print (f"blog_name = {blog_name}")
+print (f"rss_des_file = {rss_des_file}")
 
 # Make sure the output folders exist
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -69,7 +86,7 @@ for post_dir in sorted(os.listdir(POSTS_DIR)):
         "<head>",
         '<meta charset="UTF-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        f"<title>{post_name.replace('-', ' ').title()} — Derivative Thoughts</title>",
+        f"<title>{post_name.replace('-', ' ').title()} — {blog_name}/title>",
         '<link rel="stylesheet" href="/style.css">',
         "</head>",
         "<body>",
@@ -110,7 +127,7 @@ for post_dir in sorted(os.listdir(POSTS_DIR)):
         posts_html.append(f"<p>{description}</p>")
 
      
-    #posts_html.append("<h2>|</h2>") # spacing for postcards
+    posts_html.append("<h2>|</h2>") # spacing for postcards, use depends on css rules
 
     posts_html.append("</div>")
 
@@ -125,10 +142,10 @@ for post_dir in sorted(os.listdir(POSTS_DIR)):
     # Add post metadata for RSS
     rss_items.append({
         "title": post_name.replace("-", " ").title(),
-        "link": f"https://derivativethoughts.neocities.org/deploy/{html_filename}",
+        "link": f"{blog_url}/{html_filename}",
         "description": description,
         "pubDate": pub_date_str,
-        "guid": f"https://derivativethoughts.neocities.org/deploy/{html_filename}",
+        "guid": f"{blog_url}/{html_filename}",
     })
 
 # Finish posts page
@@ -141,14 +158,22 @@ with open(POSTS_FILE, "w", encoding="utf-8") as f:
 print(f"Site built successfully in: {OUTPUT_DIR}")
 build_date = email.utils.format_datetime(datetime.utcnow()).replace("-0000","GMT") 
 
+# read rss_des_file
+rss_des_txt = ""
+if rss_des_file != "nill":
+    try:
+        with open(rss_des_file, "r", encoding="utf-8") as f:
+            rss_des_txt = f.read().strip()
+    except:
+        print("rss_des_file dose not exist")
 # --- Build RSS Feed ---
 rss_header = f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="https://derivativethoughts.neocities.org">
+<rss version="2.0" xmlns:atom="{blog_url}">
 <channel>
-  <atom:link href="http://derivativethoughts.neocities.org/rss.xml" rel="self" type="application/rss+xml" />
-  <title>Derivative Thoughts</title>
-  <link>https://derivativethoughts.neocities.org/</link>
-  <description>Updates from the blog of Jeremy Diamond</description>
+  <atom:link href="{blog_url}/rss.xml" rel="self" type="application/rss+xml" />
+  <title>{blog_name}</title>
+  <link>{blog_url}/</link>
+  <description>{rss_des_txt}</description>
   <language>en-us</language>
   <lastBuildDate>{build_date}</lastBuildDate>
 """
