@@ -4,7 +4,7 @@ A single script static blog gernetaor that converts formatted markdown folder to
 # Examples
 The maintainer made this for their own blog, https://derivativethoughts.neocities.org/.
 
-If you have another bolg built in it let me know at derivativethoughts@proton.me
+If you have another blog built in it let me know at derivativethoughts@proton.me
 
 # Use
 
@@ -66,10 +66,10 @@ Use `python -m http.server` to test on localhost:8000
 
 You need to add your neocities api token as a github secret named "NEOCITIES_API_TOKEN". The neocities api lets programs do stuff to your site automatically.
 
-On neocities go to settings -> manage site settings -> api -> generate api key and copy the big sting of letters and numbers in bold. Don't let other people have this unless you want them to change your site themselves.
+On neocities go to settings -> manage site settings -> api -> generate api key and copy the big string of letters and numbers in bold. Don't let other people have this unless you want them to change your site themselves.
 
-On github Go to the repo, Settings -> Secrets and variables -> Actions -> Repository secrets and add a new one with the green button. copy the api token here. This is private place to keep data you want your public repos to use for automations.
+On github Go to the repo, Settings -> Secrets and variables -> Actions -> Repository secrets and add a new one with the green button. Copy the api token here. This is private place to keep data you want your public repos to use for automations.
 
 ### Use
 
-As of now when the main branch of the github repo is updated -name html, css, txt, xml, and gif files in the root folder and the whole deploy folder will be copied to necities. Only files that are changed will be updated. See .github/workflows/deploy.yml based on the existing deploy to neocities github action found here https://github.com/marketplace/actions/deploy-to-neocities
+As of now when the main branch of the github repo is updated html, css, txt, xml, and gif files in the root folder and the whole deploy folder will be copied to necities. Only files that are changed will be updated. See .github/workflows/deploy.yml. Based on the existing deploy to neocities github action found here https://github.com/marketplace/actions/deploy-to-neocities
